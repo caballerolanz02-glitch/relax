@@ -131,10 +131,10 @@ body.locked{overflow:hidden}
 /* breathe */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.lung{position:relative;height:340px;display:grid;place-items:center;padding-top:70px;background:var(--cyan);border-radius:18px;overflow:hidden}
-.ball{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fb0ff,#4e6bff 60%,#2f45c9);transition-property:transform;transition-timing-function:ease-in-out;box-shadow:0 0 0 18px #4e6bff22,0 0 0 40px #4e6bff14}
-.phase{position:absolute;inset:18px 0 auto;text-align:center;font-family:Coco,sans-serif;font-size:26px;color:#121a45}
-.phase small{display:block;font-family:Figtree,sans-serif;font-size:15px;color:#2b3570}
+.lung{position:relative;height:340px;display:grid;place-items:center;padding-top:70px;background:radial-gradient(120% 90% at 50% 60%,#3049c9,#1f2c78 60%,#141d55);border-radius:18px;overflow:hidden}
+.ball{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#c9fbff 30%,#7fe3ff 62%,#4e8dff);transition-property:transform;transition-timing-function:ease-in-out;box-shadow:0 0 0 18px #8cfaff1f,0 0 0 40px #8cfaff12,0 0 60px #8cfaff55}
+.phase{position:absolute;inset:18px 0 auto;text-align:center;font-family:Coco,sans-serif;font-size:26px;color:#fff}
+.phase small{display:block;font-family:Figtree,sans-serif;font-size:15px;color:#dfe7ff;margin-top:4px}
 .lung img{position:absolute;right:8px;bottom:0;width:130px;opacity:.95}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 14px;font-size:15px;font-weight:600;min-height:44px}
@@ -192,6 +192,57 @@ textarea{width:100%;min-height:84px;resize:vertical}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding-block:20px}
 @media(max-width:860px){.today,.two,.facts,.lists{grid-template-columns:minmax(0,1fr)}.result{position:static}}
 @media(max-width:600px){.hero .wrap{grid-template-columns:1fr;padding-top:18px;gap:4px}.hello{text-align:left;font-size:14px}.hello b{display:inline;font-size:17px;margin:0 8px}.tag{font-size:15px;margin-top:0}.crane{transform:translateY(-8px)}.lung{height:300px}.lung img{width:96px}.go{grid-template-columns:minmax(0,1fr)}.quote{grid-template-columns:minmax(0,1fr) 84px;padding:18px}.player{grid-template-columns:auto minmax(0,1fr)}.player img{display:none}.scale button{font-size:13px}}
+/* learn */
+:root{--lav:light-dark(#e6ddff,#2a2160);--sun:light-dark(#fff1b8,#4a3f12)}
+.lhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.lhead .lede{font-size:18px;max-width:none}
+.pills{margin-top:14px}
+.pills span{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;margin:0 6px 8px 0;font-size:14px;font-weight:600}
+.loop{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px}
+.loop svg{display:block;width:100%;height:auto}
+.loop svg text{font-family:Figtree,sans-serif}
+.loop figcaption{text-align:center;color:var(--soft);font-size:14px;margin-top:4px}
+.sec{margin:48px 0 6px;font-size:clamp(26px,3.2vw,34px)}
+.sub{color:var(--soft);margin:0 0 18px;max-width:64ch}
+.effects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.eff{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.eff svg,.way .ic svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.eff svg{width:44px;height:44px;color:var(--purple);margin-bottom:10px}
+.eff b{display:block;font-size:17px;margin-bottom:4px;line-height:1.3}
+.eff p{margin:0;color:var(--soft);font-size:15px}
+.signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sign{border-radius:18px;padding:22px}
+.sign.body{background:var(--cyan)}.sign.mind{background:var(--lav)}.sign.act{background:var(--pink)}
+.sign small{font-size:13px;font-weight:700;color:var(--soft)}
+.sign h4{font-family:Coco,sans-serif;font-weight:400;font-size:24px;margin:2px 0 10px}
+.sign ul{margin:0;padding-left:18px}
+.sign li{margin-bottom:6px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.way{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:18px;padding:20px}
+.way .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff}
+.way .ic svg{width:24px;height:24px}
+.way b{font-size:18px}
+.way p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.way a{font-weight:700;text-decoration:none;font-size:15px}
+.garden{margin-top:48px;background:var(--deep);color:#fff;border-radius:22px;padding:clamp(16px,2.5vw,26px);display:grid;gap:16px}
+.ghead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:end}
+.garden h3{font-size:clamp(26px,3.2vw,34px)}
+.garden p{margin:6px 0 0;color:#cfd7ff}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button{border:1px solid #ffffff4d;background:transparent;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;min-height:44px}
+.tools button[aria-pressed=true]{background:#fff;color:#1f2c78;border-color:#fff}
+.sandbox{position:relative;height:clamp(300px,42vw,440px);border-radius:16px;overflow:hidden;border:8px solid #7a5a32;box-shadow:inset 0 0 0 2px #5e4424}
+.sandbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.shint{position:absolute;inset:0;display:grid;place-items:center;color:#7a5a32;font-weight:700;font-size:17px;pointer-events:none;transition:opacity .6s}
+.endnote{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.endnote .help{margin:0}
+.signoff{display:grid;align-content:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.signoff p{font-family:Coco,sans-serif;font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0}
+.signoff span{display:flex;gap:14px;align-items:center;color:var(--soft);font-size:14px}
+.signoff img{width:110px;flex:none}
+@media(max-width:1000px){.effects{grid-template-columns:repeat(2,minmax(0,1fr))}.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.lhead,.signs,.endnote{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.effects,.ways{grid-template-columns:minmax(0,1fr)}.signoff img{width:80px}}
 @media(prefers-reduced-motion:reduce){.ball,.photo img,.meter i,.ptext,.welcome{transition:none!important}main section.on,.wgrid>*,.shore img,.wbrand .crane{animation:none!important}}
 </style>
 <style>img{max-width:100%}body{-webkit-text-size-adjust:100%}</style>
@@ -324,34 +375,80 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 </section>
 
 <section id="v-learn" data-v="learn">
-  <h2>Facts about learning anxiety</h2>
-  <div class="facts">
-    <div class="first">
-      <h3>What is anxiety?</h3>
-      <p>Anxiety is the anticipation of a future concern: your body getting ready for something that hasn't happened yet. A little of it helps you focus. When it becomes intense or constant, it can show up as an uneasy feeling, a racing heart, trouble breathing, chest tightness, or panic attacks.</p>
-      <p>Learning anxiety is that same response, set off by school: tests, presentations, grades, or the feeling of falling behind. Almost every student feels it sometimes.</p>
-      <h3>How it affects learning</h3>
-      <h4>It makes school feel uncomfortable</h4><p>Worrying about one thing can make students feel they've fallen behind everyone else, and some stop giving their best effort because of it.</p>
-      <h4>It makes lessons harder to process</h4><p>Anxiety pulls attention away from the lesson, so it's harder to concentrate and understand what's being taught.</p>
-      <h4>It can lead to avoiding schoolwork</h4><p>When school feels overwhelming, students may put off or give up on assignments, which leads to falling further behind and more anxiety.</p>
-      <h4>It can become serious</h4><p>Academic stress that goes on for a long time can lead to depression, and sometimes to thoughts of self-harm. If you ever feel that way, you deserve support right away. The contacts on this page are a good place to start.</p>
-      <h3>How to deal with it</h3>
-      <h4>Notice your thoughts, and choose kinder ones</h4><p>“Always think positive” is hard to do when you're anxious. Try something more realistic: catch the anxious thought and pick one that is just as true and more helpful. The Reframe tab walks you through it.</p>
-      <h4>Find the source</h4><p>Figure out exactly what sets your anxiety off, like a subject, a type of test, or speaking in class. Once you know the source, you can deal with it directly and notice the patterns that make it worse.</p>
-      <h4>Reach out for support</h4><p>Talk to family, friends, a teacher, or a school counselor. You don't have to carry it alone, and help works better the earlier you ask.</p>
-      <h4>Organize your schedule</h4><p>A simple plan helps you turn work in on time and review without cramming. Break big tasks into small steps and start with one that takes five minutes.</p>
-      <h4>Use it as fuel</h4><p>Anxiety often means you care. Let that energy push you to prepare, then let the rest go.</p>
-      <p style="margin-top:22px;font-weight:700">It's okay to cry, but remember: the world will always need you. &lt;3</p>
+  <div class="lhead">
+    <div>
+      <h2>Understanding learning anxiety</h2>
+      <p class="lede">Anxiety is the anticipation of a future concern: your body getting ready for something that hasn't happened yet. A little of it helps you focus. Too much gets in the way. Learning anxiety is that same response, set off by school, and almost every student feels it sometimes.</p>
+      <div class="pills" aria-label="Common triggers"><span>Tests</span><span>Presentations</span><span>Grades</span><span>Feeling behind</span><span>Speaking in class</span></div>
     </div>
-    <div class="side">
-      <div class="help"><b>If you need to talk to someone now</b>
-        US: call or text <b style="display:inline">988</b> (Suicide &amp; Crisis Lifeline), available 24/7.<br>
-        Philippines: NCMH Crisis Hotline <b style="display:inline">1553</b> or 0917 899 8727.<br>
-        Somewhere else: <a href="https://findahelpline.com">findahelpline.com</a>.<br>
-        In immediate danger, call your local emergency number (911 in the US and the Philippines).</div>
-      <div class="panel"><h3>Signs to notice</h3><ul class="tips"><li>Your mind goes blank when a test starts</li><li>Putting off work because even thinking about it feels heavy</li><li>Stomach aches, a fast heartbeat, or tension when you study</li><li>Treating one bad grade like proof you'll fail at everything</li><li>Losing sleep over school</li></ul><p class="fine">Recognize a few of these? Try the <a href="#check-in">Check-in</a>.</p></div>
-      <div class="panel credit"><img src="art/rest-phone.webp" alt=""><p class="fine" style="margin:0">RELAX started as a school app built in Sketchware by Lanz Caballero. This web version keeps the original places, quotes, music and art.</p></div>
+    <figure class="loop">
+      <svg viewBox="0 0 400 340" role="img" aria-label="The anxiety loop: a trigger leads to an anxious thought, then a body reaction, then avoidance, which makes the next trigger feel bigger.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs>
+        <g stroke="var(--soft)" stroke-width="2.5" fill="none" marker-end="url(#ah)">
+          <path d="M170 64H226"/><path d="M310 106V232"/><path d="M230 276H174"/><path d="M90 232V106"/>
+        </g>
+        <g>
+          <rect x="12" y="28" width="156" height="72" rx="16" fill="var(--pink)"/><text x="90" y="58" text-anchor="middle" font-weight="700" font-size="16" fill="var(--ink)">Trigger</text><text x="90" y="80" text-anchor="middle" font-size="13" fill="var(--ink)">A quiz is announced</text>
+          <rect x="232" y="28" width="156" height="72" rx="16" fill="var(--lav)"/><text x="310" y="58" text-anchor="middle" font-weight="700" font-size="16" fill="var(--ink)">Thought</text><text x="310" y="80" text-anchor="middle" font-size="13" fill="var(--ink)">“I'm going to fail”</text>
+          <rect x="232" y="240" width="156" height="72" rx="16" fill="var(--cyan)"/><text x="310" y="270" text-anchor="middle" font-weight="700" font-size="16" fill="var(--ink)">Body</text><text x="310" y="292" text-anchor="middle" font-size="13" fill="var(--ink)">Racing heart</text>
+          <rect x="12" y="240" width="156" height="72" rx="16" fill="var(--sun)"/><text x="90" y="270" text-anchor="middle" font-weight="700" font-size="16" fill="var(--ink)">Avoid</text><text x="90" y="292" text-anchor="middle" font-size="13" fill="var(--ink)">Putting off studying</text>
+        </g>
+        <text x="200" y="166" text-anchor="middle" font-size="22" fill="var(--ink)" style="font-family:Coco,sans-serif">The anxiety loop</text>
+        <text x="200" y="190" text-anchor="middle" font-size="13" fill="var(--soft)">Avoiding makes the next</text>
+        <text x="200" y="207" text-anchor="middle" font-size="13" fill="var(--soft)">trigger feel even bigger</text>
+      </svg>
+      <figcaption>The good news: you can break the loop at any arrow.</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="sec">How it affects learning</h3>
+  <p class="sub">Anxiety doesn't just feel bad. It changes how well your brain can take in new information.</p>
+  <div class="effects">
+    <div class="eff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 11.1 3.5 3.5 0 0 0 7 18z"/><path d="M9 21l1-2M14 21l1-2"/></svg><b>School feels uncomfortable</b><p>Worry about one thing makes you feel behind everyone else, so giving your best feels pointless.</p></div>
+    <div class="eff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2-5 4-5 5 0s3 5 4 0 3-5 4 0 3 5 5 0"/></svg><b>Lessons are harder to process</b><p>Anxiety pulls your attention away, so it's harder to concentrate and understand.</p></div>
+    <div class="eff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg><b>Schoolwork gets avoided</b><p>When it all feels too big, assignments get put off, and falling behind feeds the worry.</p></div>
+    <div class="eff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>It can become serious</b><p>Long-term academic stress can lead to depression. If it ever feels like too much, <a href="#help">reach out right away</a>.</p></div>
+  </div>
+
+  <h3 class="sec">Signs to notice</h3>
+  <p class="sub">Anxiety shows up in three places. Noticing it early is the first step to calming it.</p>
+  <div class="signs">
+    <div class="sign body"><small>Sensation &amp; perception</small><h4>In your body</h4><ul><li>A fast heartbeat or tight chest</li><li>Stomach aches before class</li><li>Shallow, quick breathing</li><li>Trouble falling asleep</li></ul></div>
+    <div class="sign mind"><small>Language &amp; thought</small><h4>In your thoughts</h4><ul><li>Your mind goes blank on a test</li><li>“One bad grade means I'll fail at everything”</li><li>Comparing yourself to classmates</li><li>Replaying mistakes</li></ul></div>
+    <div class="sign act"><small>Behavior</small><h4>In what you do</h4><ul><li>Putting off starting work</li><li>Not asking questions in class</li><li>Cramming at the last minute</li><li>Skipping things you used to enjoy</li></ul></div>
+  </div>
+
+  <h3 class="sec">Ways to break the loop</h3>
+  <p class="sub">Small, repeatable habits work better than big promises. Pick one to try this week.</p>
+  <div class="ways">
+    <div class="way"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H10l-5 4v-4H4z"/></svg></span><b>Choose a kinder thought</b><p>Catch the anxious thought and pick one that's just as true and more helpful.</p><a href="#reframe">Try Reframe →</a></div>
+    <div class="way"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><b>Find the source</b><p>Is it a subject, a type of test, or speaking up? Knowing the trigger lets you face it directly.</p><a href="#check-in">Take the Check-in →</a></div>
+    <div class="way"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3"/></svg></span><b>Calm your body first</b><p>A longer breath out tells your nervous system you're safe. Your mind follows your body.</p><a href="#breathe">Go to Breathe →</a></div>
+    <div class="way"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c.8-3.5 9.2-3.5 10 0M11 20c.8-3.5 9.2-3.5 10 0"/></svg></span><b>Reach out for support</b><p>Family, friends, a teacher, or a counselor. You don't have to carry it alone.</p><a href="#help">Who to contact →</a></div>
+    <div class="way"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>Organize your schedule</b><p>Break big tasks into small steps and start with one that takes five minutes.</p></div>
+    <div class="way"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-3 2-4 2.5-7 1.6 1.2 2.5 3 2.5 5"/></svg></span><b>Use it as fuel</b><p>Anxiety often means you care. Let that energy help you prepare, then let the rest go.</p></div>
+  </div>
+
+  <div class="garden">
+    <div class="ghead">
+      <div><h3>Take a break: rake the sand</h3><p>A tiny zen garden. Drag to draw, drop a stone, smooth it out, start again.</p></div>
+      <div class="tools" id="tools">
+        <button type="button" data-t="rake" aria-pressed="true">Rake</button>
+        <button type="button" data-t="finger" aria-pressed="false">Finger</button>
+        <button type="button" data-t="stone" aria-pressed="false">Stone</button>
+        <button type="button" id="smooth">Smooth sand</button>
+      </div>
     </div>
+    <div class="sandbox" id="sandbox"><canvas id="sand" aria-label="Sand garden. Drag to draw patterns in the sand."></canvas><div class="shint" id="shint">Drag across the sand</div></div>
+  </div>
+
+  <div class="endnote" id="help">
+    <div class="help"><b>If you need to talk to someone now</b>
+      US: call or text <b style="display:inline">988</b> (Suicide &amp; Crisis Lifeline), available 24/7.<br>
+      Philippines: NCMH Crisis Hotline <b style="display:inline">1553</b> or 0917 899 8727.<br>
+      Somewhere else: <a href="https://findahelpline.com">findahelpline.com</a>.<br>
+      In immediate danger, call your local emergency number (911 in the US and the Philippines).</div>
+    <div class="signoff"><p>It's okay to cry, but remember: the world will always need you. &lt;3</p><span><img src="art/rest-phone.webp" alt="">RELAX started as a school app built in Sketchware by Lanz Caballero.</span></div>
   </div>
 </section>
 
@@ -412,7 +509,7 @@ greet();
 if(session){wel.hidden=true}else{document.body.classList.add('locked')}
 // tabs
 const tabs=['today','breathe','check-in','reframe','learn','listen'];
-function route(){const id=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'today';
+function route(){if(location.hash==='#help'){history.replaceState(null,'','#learn');}const id=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'today';
   document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.dataset.v===id));
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
 addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});route();window.scrollTo(0,0);
@@ -516,6 +613,35 @@ const music=[['Air on the G String','J.S. Bach, Orchestral Suite No. 3','l9zy0jI
 const videos=[['Nature, Forest and Birds Singing','For meditation','wKnS8VPxpHI'],['Relaxing Music with Nature Sounds','Waterfall','lE6RYpe9IT0'],['Madeira','Cinematic FPV','NcBjx_eyvxc'],['Relaxing River Sounds','Gentle river and birdsong','LiiYMEWKVnY'],['The Breathtaking Beauty of Nature','HD','IUN664s7N-c'],['The Forest','Cinematic drone footage','AGcTCvn-a6g'],['Japan in 8K','Land of the Rising Sun','G5RpJwCJDqc'],['The World As You Have Never Seen','4K aerial','ef1wAfrMg5I'],['Beautiful Nature and Scenic Landscapes','Scenic film','pswdTJ59fdQ'],['Open Ocean','10 hours of oceanscapes, BBC Earth','AgpWX18dby4']];
 const li=l=>l.map(([t,s,id])=>`<li><a href="${yt(id)}" target="_blank" rel="noopener">${esc(t)}<span>${esc(s)}</span></a></li>`).join('');
 $('#music').innerHTML=li(music);$('#videos').innerHTML=li(videos);
+
+// zen sand garden
+const cv=$('#sand'),gx=cv.getContext('2d'),box=$('#sandbox');
+let SW=0,SH=0,tool='rake',down=false,lp=null,ln=null,stroked=false;
+const tex=document.createElement('canvas');tex.width=tex.height=256;{const t=tex.getContext('2d');t.fillStyle='#e7d4a9';t.fillRect(0,0,256,256);const cs=['#d6bf8b','#f1e3c0','#cbb17a','#f7eed6','#dcc796'];let r=12345;for(let i=0;i<9000;i++){r=r*16807%2147483647;const x=r%256;r=r*16807%2147483647;const y=r%256;t.globalAlpha=.55;t.fillStyle=cs[i%cs.length];t.fillRect(x,y,1,1)}}
+const sandFill=gx.createPattern(tex,'repeat');
+function sizeSand(){const r=box.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);SW=cv.clientWidth;SH=cv.clientHeight;cv.width=SW*d;cv.height=SH*d;gx.setTransform(d,0,0,d,0,0);gx.fillStyle=sandFill;gx.fillRect(0,0,SW,SH)}
+let lastW=0;const sro=new ResizeObserver(()=>{if(cv.clientWidth&&cv.clientWidth!==lastW){lastW=cv.clientWidth;sizeSand()}});sro.observe(box);
+function seg(x1,y1,x2,y2,w){gx.lineCap='round';gx.lineJoin='round';
+  gx.strokeStyle='#c4a670';gx.lineWidth=w;gx.beginPath();gx.moveTo(x1+.8,y1+1);gx.lineTo(x2+.8,y2+1);gx.stroke();
+  gx.strokeStyle='#d9c393';gx.lineWidth=w*.6;gx.beginPath();gx.moveTo(x1,y1);gx.lineTo(x2,y2);gx.stroke();
+  gx.strokeStyle='#f6ecd2';gx.lineWidth=Math.max(1,w*.22);gx.beginPath();gx.moveTo(x1-w*.45,y1-w*.5);gx.lineTo(x2-w*.45,y2-w*.5);gx.stroke()}
+function ring(x,y,r,w){gx.lineWidth=w;gx.strokeStyle='#c4a670';gx.beginPath();gx.arc(x+.8,y+1,r,0,7);gx.stroke();gx.strokeStyle='#d9c393';gx.lineWidth=w*.6;gx.beginPath();gx.arc(x,y,r,0,7);gx.stroke();gx.strokeStyle='#f6ecd2';gx.lineWidth=Math.max(1,w*.22);gx.beginPath();gx.arc(x-w*.45,y-w*.5,r,Math.PI*.9,Math.PI*1.9);gx.stroke()}
+function stone(x,y){const r=14+Math.random()*10;[r+16,r+30,r+44].forEach(R=>ring(x,y,R,4.5));
+  gx.fillStyle='rgba(60,40,15,.28)';gx.beginPath();gx.ellipse(x+5,y+7,r*1.15,r*.85,0,0,7);gx.fill();
+  const g=gx.createRadialGradient(x-r*.4,y-r*.45,r*.1,x,y,r*1.2);g.addColorStop(0,'#a9adb3');g.addColorStop(.6,'#6d7178');g.addColorStop(1,'#4a4e55');
+  gx.fillStyle=g;gx.beginPath();gx.ellipse(x,y,r*1.15,r*.85,(Math.random()-.5)*.6,0,7);gx.fill()}
+const TINES={rake:{n:4,gap:10,w:4.5},finger:{n:1,gap:0,w:11}};
+function pt(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+function hideHint(){if(!stroked){stroked=true;$('#shint').style.opacity=0}}
+cv.addEventListener('pointerdown',e=>{const p=pt(e);hideHint();if(tool==='stone'){stone(...p);return}down=true;lp=p;ln=null;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!down)return;const p=pt(e),dx=p[0]-lp[0],dy=p[1]-lp[1],L=Math.hypot(dx,dy);if(L<3)return;
+  let n=[-dy/L,dx/L];if(ln){n=[ln[0]*.6+n[0]*.4,ln[1]*.6+n[1]*.4];const m=Math.hypot(...n)||1;n=[n[0]/m,n[1]/m]}const pn=ln||n;
+  const T=TINES[tool];for(let k=0;k<T.n;k++){const o=(k-(T.n-1)/2)*T.gap;seg(lp[0]+pn[0]*o,lp[1]+pn[1]*o,p[0]+n[0]*o,p[1]+n[1]*o,T.w)}
+  lp=p;ln=n});
+const endStroke=()=>{down=false};cv.addEventListener('pointerup',endStroke);cv.addEventListener('pointercancel',endStroke);
+$('#tools').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tool=b.dataset.t;document.querySelectorAll('#tools [data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('#smooth').onclick=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){gx.fillStyle=sandFill;gx.fillRect(0,0,SW,SH);return}
+  let x=0;const step=()=>{const nx=Math.min(SW,x+SW/28);gx.fillStyle=sandFill;gx.fillRect(x,0,nx-x+1,SH);x=nx;if(x<SW)requestAnimationFrame(step)};step()};
 }
 </script>
 
