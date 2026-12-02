@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RELAX</title>
+<meta name="description" content="RELAX: take a breather. Daily places from around the world, breathing exercises, a learning-anxiety check-in and more.">
+<meta name="theme-color" content="#1f2c78">
+<meta property="og:title" content="RELAX">
+<meta property="og:description" content="Take a breather every once in a while.">
+<meta property="og:image" content="art/share.png">
+<link rel="icon" type="image/png" href="art/icon.png">
+<link rel="apple-touch-icon" href="art/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm: a pocket place to breathe between classes
+   IDEA the original RELAX app: Canva seigaiha waves, a paper crane, Coco Gothic caps, blue/cyan/pink pages
+   PICTURE today's landscape from the 140-place collection, large, with its story beside it
+   COLOUR RELAX blue #4e6bff waves on navy, white ground, cyan and pink pages, purple accent
+   TYPE Coco Gothic small caps (from the original app) + Figtree
+   LAYOUT wave header with tabs; today: photo left, story + quote right; phone stacks photo, story, quote */
+@font-face{font-family:"Coco";src:url(art/coco-gothic-sc.ttf) format("truetype");font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1230);--ink:light-dark(#121a45,#e9edff);--soft:light-dark(#4a5280,#aab3e0);
+--line:light-dark(#d9def5,#26306a);--card:light-dark(#f3f5ff,#141c45);
+--blue:#4e6bff;--navy:#1f2c78;--deep:light-dark(#1f2c78,#0a0f2a);--cyan:light-dark(#8cfaff,#134a55);
+--pink:light-dark(#ffc3e6,#4b1c3d);--hot:light-dark(#d81b78,#ff7ac3);--purple:light-dark(#6a3df0,#a98bff);--accent:light-dark(#3150f0,#8ea0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.cap{font-family:Coco,Figtree,sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:22px}
+p{margin:0 0 .8em}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.hero svg.waves{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-block:28px 0;display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:end}
+.brand{display:flex;align-items:center;gap:14px}
+.brand h1{font-size:clamp(48px,8vw,84px);letter-spacing:.02em}
+.crane{width:clamp(56px,8vw,86px);height:auto;transform:translateY(-14px)}
+.tag{margin:6px 0 0;font-size:17px;opacity:.95}
+.hello{text-align:right;font-size:15px;line-height:1.4;padding-bottom:6px}
+.hello b{display:block;font-size:20px;font-family:Coco,sans-serif;font-weight:400}
+.hello button{background:none;border:0;padding:0;color:#cfd7ff;text-decoration:underline;font-size:14px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navy);border-bottom:1px solid #ffffff22}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:6}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+nav a{flex:none;color:#dfe5ff;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:600;font-size:15px}
+nav a:hover{background:#ffffff1a}
+nav a[aria-current=page]{background:#fff;color:var(--navy)}
+main section{display:none;padding-block:28px 56px}
+main section.on{display:block}
+.lede{color:var(--soft);max-width:62ch;margin-top:10px}
+/* today */
+.today{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;margin-top:20px}
+.photo{position:relative;border-radius:18px;overflow:hidden;background:var(--card);aspect-ratio:16/10}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.04);transition:opacity 1.2s ease,transform 16s linear}
+.photo img.show{opacity:1;transform:scale(1)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffff33}
+.bar i{display:block;height:100%;width:0;background:#fff}
+.ptext{transition:opacity .35s ease,transform .35s ease}
+.story.fade .ptext{opacity:0;transform:translateY(6px)}
+main section.on{animation:secIn .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes secIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.acct{font-size:14px;color:#cfd7ff}
+.acct button{background:none;border:0;padding:0;color:#cfd7ff;text-decoration:underline;font-size:14px}
+/* welcome */
+body.locked{overflow:hidden}
+.welcome{position:fixed;inset:0;z-index:30;background:var(--navy);color:#fff;overflow-y:auto;display:flex;flex-direction:column;transition:opacity .8s ease,transform .8s ease}
+.welcome.leaving{opacity:0;transform:scale(1.03);pointer-events:none}
+.welcome svg.waves{position:fixed;inset:0;width:100%;height:100%}
+.wgrid{position:relative;flex:1 0 auto;width:100%;max-width:1180px;margin:0 auto;padding:max(6vh,32px) max(5vw,16px,env(safe-area-inset-right,0px)) 32px max(5vw,16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,420px);gap:clamp(28px,5vw,72px);align-items:center;align-content:center}
+.wbrand{display:flex;align-items:center;gap:16px}
+.wbrand h1{font-size:clamp(68px,11vw,140px);letter-spacing:.03em;text-shadow:0 4px 0 #1f2c78}
+.wbrand .crane{width:clamp(70px,10vw,130px);transform:none;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(-18px) rotate(-3deg)}50%{transform:translateY(-30px) rotate(2deg)}}
+.wtag{font-size:19px;margin:4px 0 26px}
+.wq{margin:0;background:#16205fd9;border-radius:20px;padding:24px 26px;font-size:clamp(21px,2.4vw,30px);line-height:1.3;font-weight:600;max-width:560px;border-left:5px solid #ff63b8}
+.wq cite{display:block;font-style:normal;font-weight:500;font-size:16px;color:#b9c3ff;margin-top:12px}
+.auth{background:var(--bg);color:var(--ink);border-radius:24px;padding:26px;box-shadow:0 18px 40px #0a0f2a55}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:999px;padding:4px;margin-bottom:20px}
+.seg button{border:0;background:none;border-radius:999px;padding:10px;font-weight:700;min-height:44px;color:var(--soft)}
+.seg button[aria-selected=true]{background:var(--blue);color:#fff}
+.auth form{display:grid;gap:12px}
+.auth label{font-size:14px;font-weight:700;display:grid;gap:5px}
+.auth input{width:100%}
+.auth .btn{width:100%;margin-top:4px}
+.msg{min-height:22px;font-size:14px;color:var(--hot);font-weight:600}
+.or{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:14px;margin:10px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.guest{width:100%;border:1px solid var(--line);background:transparent;border-radius:999px;padding:12px;font-weight:700;min-height:44px}
+.guest:hover{border-color:var(--blue)}
+.shore{position:relative;flex:none;height:clamp(110px,16vh,170px);pointer-events:none}
+.shore svg{position:absolute;inset:0;width:100%;height:100%}
+.shore img{position:absolute;bottom:0;height:78%;width:auto}
+.wgrid>*,.shore img{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.wgrid>:nth-child(2){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(max-width:860px){.wgrid{grid-template-columns:minmax(0,1fr);padding-top:28px}.wtag{margin-bottom:16px}.shore .mid{display:none}}
+.count{position:absolute;left:12px;top:12px;background:#0c1230cc;color:#fff;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.pn{position:absolute;bottom:12px;display:flex;gap:8px;right:12px}
+.pn button{width:44px;height:44px;border-radius:50%;border:0;background:#fffffff0;color:#121a45;font-size:20px;box-shadow:0 1px 3px #0003}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 4px}
+.strip button{flex:none;scroll-snap-align:start;width:84px;height:56px;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;background:var(--card)}
+.strip button[aria-current=true]{border-color:var(--blue)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.story h2{margin:4px 0 12px}
+.where{color:var(--accent);font-weight:700;font-size:14px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.flags{display:inline-flex;gap:4px}
+.flags img{width:24px;height:18px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px #0000001f;display:block}
+.story .desc{font-size:17px}
+.ask{margin-top:14px;padding:14px 16px;border-left:3px solid var(--purple);background:var(--card);border-radius:0 12px 12px 0;color:var(--soft)}
+.quote{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:20px;align-items:center;background:var(--pink);border-radius:18px;padding:20px 22px}
+.quote blockquote{margin:0;font-size:clamp(19px,1.9vw,22px);line-height:1.3;font-weight:600}
+.quote cite{display:block;margin-top:10px;font-style:normal;color:var(--soft);font-size:15px}
+.quote img{width:100%}
+.label{font-size:14px;font-weight:700;color:var(--hot);margin-bottom:8px}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.go a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.go a:hover{border-color:var(--blue)}
+.go b{display:block;font-family:Coco,sans-serif;font-weight:400;font-size:22px;margin-bottom:4px}
+.go span{color:var(--soft);font-size:15px}
+.motto{margin-top:28px;background:var(--deep);color:#fff;border-radius:18px;padding:22px 26px;font-size:18px}
+.motto cite{display:block;font-style:normal;color:#b9c3ff;margin-top:6px;font-size:15px}
+/* breathe */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.lung{position:relative;height:340px;display:grid;place-items:center;padding-top:70px;background:var(--cyan);border-radius:18px;overflow:hidden}
+.ball{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fb0ff,#4e6bff 60%,#2f45c9);transition-property:transform;transition-timing-function:ease-in-out;box-shadow:0 0 0 18px #4e6bff22,0 0 0 40px #4e6bff14}
+.phase{position:absolute;inset:18px 0 auto;text-align:center;font-family:Coco,sans-serif;font-size:26px;color:#121a45}
+.phase small{display:block;font-family:Figtree,sans-serif;font-size:15px;color:#2b3570}
+.lung img{position:absolute;right:8px;bottom:0;width:130px;opacity:.95}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 14px;font-size:15px;font-weight:600;min-height:44px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn{border:0;border-radius:999px;background:var(--blue);color:#fff;padding:12px 22px;font-weight:700;min-height:44px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.senses{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.senses li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.senses .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--pink);font-weight:800;font-size:18px}
+.senses li.done .n{background:var(--blue);color:#fff}
+.senses input{width:100%}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{width:100%;min-height:84px;resize:vertical}
+/* check-in */
+.q{padding:16px 0;border-bottom:1px solid var(--line)}
+.q p{margin:0 0 10px;font-weight:600}
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.scale button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 4px;font-size:14px;min-height:44px}
+.scale button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}
+.meter{height:14px;border-radius:999px;background:var(--line);overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#4e6bff,#8c5bff,#ff63b8);transition:width .4s}
+.result{position:sticky;top:76px}
+.tips{padding-left:20px;margin:10px 0 0}
+.tips li{margin-bottom:8px}
+.help{margin-top:16px;padding:16px;border-radius:14px;background:var(--pink)}
+.help b{display:block;margin-bottom:4px}
+.fine{font-size:14px;color:var(--soft);margin-top:12px}
+/* reframe */
+.steps{display:grid;gap:18px}
+.steps label{display:block;font-weight:700;margin-bottom:6px}
+.card{border-radius:16px;padding:18px;background:var(--bg);border:1px solid var(--line);margin-top:12px}
+.old{text-decoration:line-through;text-decoration-color:var(--hot);color:var(--soft)}
+.new{font-size:19px;font-weight:700;margin-top:6px}
+.card .meta{font-size:14px;color:var(--soft);margin-top:8px}
+/* learn */
+.facts{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;margin-top:22px}
+.facts h3{margin:26px 0 8px}
+.facts h4{margin:16px 0 4px;font-size:17px}
+.facts .first h3{margin-top:0}
+.side{display:grid;gap:18px;align-content:start}
+.credit{display:flex;gap:16px;align-items:center}
+.credit img{width:96px}
+/* listen */
+.player{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--deep);color:#fff;border-radius:18px;padding:18px 22px;margin-top:20px}
+.play{width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:22px}
+.player small{display:block;color:#b9c3ff}
+.player img{width:120px}
+.lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:24px}
+.lists ol{list-style:none;padding:0;margin:12px 0 0;counter-reset:n}
+.lists li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.lists li::before{content:counter(n);font-family:Coco,sans-serif;font-size:20px;color:var(--blue)}
+.lists a{color:var(--ink);text-decoration:none;font-weight:600}
+.lists a:hover{color:var(--accent);text-decoration:underline}
+.lists a span{display:block;font-weight:400;color:var(--soft);font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding-block:20px}
+@media(max-width:860px){.today,.two,.facts,.lists{grid-template-columns:minmax(0,1fr)}.result{position:static}}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr;padding-top:18px;gap:4px}.hello{text-align:left;font-size:14px}.hello b{display:inline;font-size:17px;margin:0 8px}.tag{font-size:15px;margin-top:0}.crane{transform:translateY(-8px)}.lung{height:300px}.lung img{width:96px}.go{grid-template-columns:minmax(0,1fr)}.quote{grid-template-columns:minmax(0,1fr) 84px;padding:18px}.player{grid-template-columns:auto minmax(0,1fr)}.player img{display:none}.scale button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.ball,.photo img,.meter i,.ptext,.welcome{transition:none!important}main section.on,.wgrid>*,.shore img,.wbrand .crane{animation:none!important}}
+</style>
+<style>img{max-width:100%}body{-webkit-text-size-adjust:100%}</style>
+<script src="data.js"></script>
+</head>
+<body>
+
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-label="Welcome to RELAX">
+  <svg class="waves" id="wwaves" aria-hidden="true"></svg>
+  <div class="wgrid">
+    <div>
+      <div class="wbrand"><h1>RELAX</h1><svg class="crane" viewBox="0 0 120 80" aria-hidden="true"><polygon points="8,18 46,44 40,56" fill="#f4836f"/><polygon points="46,44 112,30 70,60" fill="#e96a55"/><polygon points="40,56 46,44 70,60 58,74" fill="#d9573f"/><polygon points="46,44 64,8 72,40" fill="#f79a85"/><polygon points="72,40 64,8 98,22" fill="#ee7a64"/><polygon points="8,18 2,14 14,16" fill="#d9573f"/></svg></div>
+      <p class="wtag">Take a breather every once in a while.</p>
+      <blockquote class="wq">“The greatest weapon against stress is our ability to choose one thought over another.”<cite>William James</cite></blockquote>
+    </div>
+    <div class="auth">
+      <div class="seg" role="tablist"><button type="button" role="tab" id="t-in" aria-selected="true">Sign in</button><button type="button" role="tab" id="t-up" aria-selected="false">Create account</button></div>
+      <form id="f-in" novalidate>
+        <label>Username<input id="in-user" autocomplete="username" placeholder="enter username"></label>
+        <label>Password<input id="in-pass" type="password" autocomplete="current-password" placeholder="enter password"></label>
+        <div class="msg" id="in-msg" role="alert"></div>
+        <button class="btn" type="submit">Sign in</button>
+      </form>
+      <form id="f-up" novalidate hidden>
+        <label>What should we call you?<input id="up-name" autocomplete="given-name" placeholder="your first name"></label>
+        <label>Username<input id="up-user" autocomplete="username" placeholder="choose a username"></label>
+        <label>Password<input id="up-pass" type="password" autocomplete="new-password" placeholder="at least 4 characters"></label>
+        <label>Confirm password<input id="up-pass2" type="password" autocomplete="new-password" placeholder="re-enter password"></label>
+        <div class="msg" id="up-msg" role="alert"></div>
+        <button class="btn" type="submit">Create account</button>
+      </form>
+      <div class="or">or</div>
+      <button class="guest" id="guest" type="button">Continue as guest</button>
+      <p class="fine" style="margin:12px 0 0">Your account is saved on this device only.</p>
+    </div>
+  </div>
+  <div class="shore" aria-hidden="true">
+    <svg viewBox="0 0 1200 170" preserveAspectRatio="none"><path d="M0 40 C150 0 300 70 450 36 S750 0 900 34 S1100 60 1200 26 V170 H0Z" fill="#8cfaff"/><path d="M0 70 C200 40 380 96 600 64 S980 40 1200 66 V170 H0Z" fill="#b8fcff" opacity=".55"/></svg>
+    <img src="art/rest-phone.webp" alt="" style="left:4%;height:62%;animation-delay:.3s">
+    <img class="mid" src="art/rest-music.webp" alt="" style="left:42%;animation-delay:.45s">
+    <img src="art/rest-chair.webp" alt="" style="right:4%;animation-delay:.6s">
+  </div>
+</div>
+
+<header class="hero">
+  <svg class="waves" id="waves" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div>
+      <div class="brand"><h1>RELAX</h1>
+        <svg class="crane" viewBox="0 0 120 80" aria-hidden="true"><polygon points="8,18 46,44 40,56" fill="#f4836f"/><polygon points="46,44 112,30 70,60" fill="#e96a55"/><polygon points="40,56 46,44 70,60 58,74" fill="#d9573f"/><polygon points="46,44 64,8 72,40" fill="#f79a85"/><polygon points="72,40 64,8 98,22" fill="#ee7a64"/><polygon points="8,18 2,14 14,16" fill="#d9573f"/></svg>
+      </div>
+      <p class="tag">Take a breather every once in a while.</p>
+    </div>
+    <div class="hello"><span id="today-date"></span><b id="greet">Hi there</b><span class="acct" id="acct"></span></div>
+  </div>
+  <div style="height:22px"></div>
+</header>
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#today">Today</a><a href="#breathe">Breathe</a><a href="#check-in">Check-in</a><a href="#reframe">Reframe</a><a href="#learn">Learn</a><a href="#listen">Listen</a>
+</div></nav>
+
+<main class="wrap">
+<section id="v-today" data-v="today">
+  <h2>Nature and its beauty, today's ten</h2>
+  <p class="lede">Ten places from around the world, picked fresh every day. You'll see all 140 every two weeks.</p>
+  <div class="today">
+    <div>
+      <div class="photo" id="photo"><img id="ph" alt=""><img id="ph2" alt="" aria-hidden="true"><span class="count" id="phc">1 of 10</span>
+        <div class="pn"><button type="button" id="pause" aria-label="Pause slideshow">❚❚</button><button type="button" id="prev" aria-label="Previous place">‹</button><button type="button" id="next" aria-label="Next place">›</button></div><div class="bar"><i id="bar"></i></div></div>
+      <div class="strip" id="strip" aria-label="Today's places"></div>
+    </div>
+    <div class="story">
+      <div class="where ptext" id="where">Place of the day</div>
+      <h2 class="ptext" id="pname">Loading…</h2>
+      <p class="desc ptext" id="pdesc"></p>
+      <div class="ask">Take ten seconds with this one. What would it sound like there? What would the air feel like?</div>
+      <div class="quote">
+        <div><div class="label">Quote of the day</div><blockquote id="qt"></blockquote><cite id="qa"></cite></div>
+        <img src="art/bulb.webp" alt="">
+      </div>
+    </div>
+  </div>
+  <div class="go">
+    <a href="#breathe"><b>Breathe</b><span>One minute of slow breathing, or a 5-4-3-2-1 grounding.</span></a>
+    <a href="#check-in"><b>Check in</b><span>Eight questions about how school has been feeling lately.</span></a>
+    <a href="#reframe"><b>Reframe</b><span>Catch a stressful thought and choose another one.</span></a>
+  </div>
+</section>
+
+<section id="v-breathe" data-v="breathe">
+  <h2>Breathe</h2>
+  <p class="lede">When anxiety speeds your body up, slow breathing and your five senses bring you back to right now.</p>
+  <div class="two">
+    <div>
+      <div class="lung"><div class="ball" id="ball"></div><div class="phase" id="phase">Ready<small>Press start and follow the circle</small></div><img src="art/rest-music.webp" alt=""></div>
+      <div class="row" id="patterns"></div>
+      <div class="row"><button class="btn" id="go" type="button">Start</button><button class="btn ghost" id="lofi2" type="button">♪ Play lo-fi</button><span class="fine" id="rounds" style="margin:12px 0 0"></span></div>
+    </div>
+    <div class="panel">
+      <h3>5-4-3-2-1 grounding</h3>
+      <p class="fine" style="margin-top:6px">Name what's around you. Typing is optional. Saying them in your head works too.</p>
+      <ol class="senses" id="senses"></ol>
+      <div class="row"><button class="btn ghost" id="sreset" type="button">Start over</button><span class="fine" id="sdone" style="margin:12px 0 0"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-check-in" data-v="check-in">
+  <h2>How has learning felt lately?</h2>
+  <p class="lede">Think about the last two weeks. There are no wrong answers, and nothing you choose leaves this device.</p>
+  <div class="two">
+    <div id="qs"></div>
+    <div class="panel result" id="res"></div>
+  </div>
+</section>
+
+<section id="v-reframe" data-v="reframe">
+  <h2>Choose one thought over another</h2>
+  <p class="lede">Anxious thoughts feel like facts. Write one down, look at it from the outside, then pick a thought that is just as true and easier to carry.</p>
+  <div class="two">
+    <form class="panel steps" id="rf">
+      <div><label for="rf-old">1. What's the thought?</label><textarea id="rf-old" placeholder="I'm going to fail this exam and everyone will know."></textarea></div>
+      <div><label>2. Which thinking traps do you notice?</label><div class="row" id="traps" style="margin:0"></div></div>
+      <div><label for="rf-friend">3. What would you tell a friend who thought this?</label><textarea id="rf-friend" placeholder="One exam doesn't decide who you are."></textarea></div>
+      <div><label for="rf-new">4. The thought you choose instead</label><textarea id="rf-new" placeholder="I'm nervous because I care. I'll review the two hardest topics tonight."></textarea></div>
+      <div class="row" style="margin:0"><button class="btn" type="submit">Save this reframe</button><button class="btn ghost" type="reset">Clear</button></div>
+    </form>
+    <div><h3>Your reframes</h3><p class="fine" style="margin-top:6px">Saved only in this browser.</p><div id="saved"></div></div>
+  </div>
+</section>
+
+<section id="v-learn" data-v="learn">
+  <h2>Facts about learning anxiety</h2>
+  <div class="facts">
+    <div class="first">
+      <h3>What is anxiety?</h3>
+      <p>Anxiety is the anticipation of a future concern: your body getting ready for something that hasn't happened yet. A little of it helps you focus. When it becomes intense or constant, it can show up as an uneasy feeling, a racing heart, trouble breathing, chest tightness, or panic attacks.</p>
+      <p>Learning anxiety is that same response, set off by school: tests, presentations, grades, or the feeling of falling behind. Almost every student feels it sometimes.</p>
+      <h3>How it affects learning</h3>
+      <h4>It makes school feel uncomfortable</h4><p>Worrying about one thing can make students feel they've fallen behind everyone else, and some stop giving their best effort because of it.</p>
+      <h4>It makes lessons harder to process</h4><p>Anxiety pulls attention away from the lesson, so it's harder to concentrate and understand what's being taught.</p>
+      <h4>It can lead to avoiding schoolwork</h4><p>When school feels overwhelming, students may put off or give up on assignments, which leads to falling further behind and more anxiety.</p>
+      <h4>It can become serious</h4><p>Academic stress that goes on for a long time can lead to depression, and sometimes to thoughts of self-harm. If you ever feel that way, you deserve support right away. The contacts on this page are a good place to start.</p>
+      <h3>How to deal with it</h3>
+      <h4>Notice your thoughts, and choose kinder ones</h4><p>“Always think positive” is hard to do when you're anxious. Try something more realistic: catch the anxious thought and pick one that is just as true and more helpful. The Reframe tab walks you through it.</p>
+      <h4>Find the source</h4><p>Figure out exactly what sets your anxiety off, like a subject, a type of test, or speaking in class. Once you know the source, you can deal with it directly and notice the patterns that make it worse.</p>
+      <h4>Reach out for support</h4><p>Talk to family, friends, a teacher, or a school counselor. You don't have to carry it alone, and help works better the earlier you ask.</p>
+      <h4>Organize your schedule</h4><p>A simple plan helps you turn work in on time and review without cramming. Break big tasks into small steps and start with one that takes five minutes.</p>
+      <h4>Use it as fuel</h4><p>Anxiety often means you care. Let that energy push you to prepare, then let the rest go.</p>
+      <p style="margin-top:22px;font-weight:700">It's okay to cry, but remember: the world will always need you. &lt;3</p>
+    </div>
+    <div class="side">
+      <div class="help"><b>If you need to talk to someone now</b>
+        US: call or text <b style="display:inline">988</b> (Suicide &amp; Crisis Lifeline), available 24/7.<br>
+        Philippines: NCMH Crisis Hotline <b style="display:inline">1553</b> or 0917 899 8727.<br>
+        Somewhere else: <a href="https://findahelpline.com">findahelpline.com</a>.<br>
+        In immediate danger, call your local emergency number (911 in the US and the Philippines).</div>
+      <div class="panel"><h3>Signs to notice</h3><ul class="tips"><li>Your mind goes blank when a test starts</li><li>Putting off work because even thinking about it feels heavy</li><li>Stomach aches, a fast heartbeat, or tension when you study</li><li>Treating one bad grade like proof you'll fail at everything</li><li>Losing sleep over school</li></ul><p class="fine">Recognize a few of these? Try the <a href="#check-in">Check-in</a>.</p></div>
+      <div class="panel credit"><img src="art/rest-phone.webp" alt=""><p class="fine" style="margin:0">RELAX started as a school app built in Sketchware by Lanz Caballero. This web version keeps the original places, quotes, music and art.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-listen" data-v="listen">
+  <h2>Music &amp; videos</h2>
+  <p class="lede">Calm sounds for studying or winding down. Songs and videos open on YouTube.</p>
+  <div class="player"><button class="play" id="lofi" type="button" aria-label="Play Sunset lo-fi">▶</button><div><b>Sunset lo-fi</b><small id="lofi-s">From the original RELAX app, loops while you browse</small></div><img src="art/rest-chair.webp" alt=""></div>
+  <div class="lists">
+    <div><h3>Music</h3><ol id="music"></ol></div>
+    <div><h3>Videos</h3><ol id="videos"></ol></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">RELAX does not diagnose or treat anything. If you are struggling, talk to someone you trust or a professional.</div></footer>
+<audio id="aud" src="art/sunset-lofi.mp3" loop preload="none"></audio>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('relax.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('relax.'+k,JSON.stringify(v))}catch(e){}}};
+
+// waves (seigaiha, like the original Canva design)
+function waves(wv){const W=wv.clientWidth,H=wv.clientHeight,r=34;let g='';
+  for(let y=-r/2,row=0;y<H+r;y+=r/2,row++){for(let x=(row%2?r:0)-r;x<W+r;x+=2*r){
+    g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#2a3a95"/>`;for(let k=1;k<=4;k++)g+=`<circle cx="${x}" cy="${y}" r="${r-k*7+2}" fill="none" stroke="#4e6bff" stroke-width="3.2" opacity="${.55+k*.08}"/>`}}
+  wv.innerHTML=g}
+const wro=new ResizeObserver(es=>es.forEach(e=>waves(e.target)));wro.observe($('#waves'));wro.observe($('#wwaves'));
+
+// greeting
+const now=new Date();
+$('#today-date').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+const accounts=()=>store.get('accounts',{});
+let session=store.get('session',null);if(session&&!accounts()[session])session=null;
+function displayName(){if(session){const a=accounts()[session];return a&&a.name||session}return store.get('name','')}
+function greet(){const n=displayName();const h=new Date().getHours();const part=h<12?'Good morning':h<18?'Good afternoon':'Good evening';$('#greet').textContent=n?`${part}, ${n}`:part;
+  $('#acct').innerHTML=session?'<button type="button" id="out">Sign out</button>':'<button type="button" id="rename">Change name</button> · <button type="button" id="signin">Sign in</button>';
+  if(session)$('#out').onclick=()=>{session=null;store.set('session',null);greet();openWelcome()};
+  else{$('#signin').onclick=openWelcome;$('#rename').onclick=renameForm}}
+function renameForm(){const box=document.createElement('form');box.innerHTML='<input aria-label="Your name" placeholder="Your name" style="width:150px;padding:6px 10px;font-size:16px"> <button class="btn" style="padding:6px 14px;min-height:36px">Save</button>';$('#acct').replaceChildren(box);const i=box.querySelector('input');i.value=store.get('name','');i.focus();box.onsubmit=e=>{e.preventDefault();store.set('name',i.value.trim().slice(0,30));greet()}}
+async function hash(u,p){const t=u.toLowerCase()+'\u0000'+p;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return 'd'+h.toString(16)}}
+const wel=$('#welcome');
+function openWelcome(){wel.hidden=false;document.body.classList.add('locked');requestAnimationFrame(()=>wel.classList.remove('leaving'));['in-pass','up-pass','up-pass2'].forEach(id=>$('#'+id).value='');setTimeout(()=>$('#in-user').focus(),60)}
+function enter(){greet();wel.classList.add('leaving');document.body.classList.remove('locked');setTimeout(()=>{wel.hidden=true},800);window.scrollTo(0,0)}
+function tab(up){$('#t-in').setAttribute('aria-selected',!up);$('#t-up').setAttribute('aria-selected',up);$('#f-in').hidden=up;$('#f-up').hidden=!up;$('#in-msg').textContent=$('#up-msg').textContent='';$(up?'#up-name':'#in-user').focus()}
+$('#t-in').onclick=()=>tab(false);$('#t-up').onclick=()=>tab(true);
+$('#f-in').onsubmit=async e=>{e.preventDefault();const u=$('#in-user').value.trim(),pw=$('#in-pass').value,m=$('#in-msg');
+  if(!u)return m.textContent='Please enter your username.';if(!pw)return m.textContent='Please enter your password.';
+  const a=accounts()[u.toLowerCase()];if(!a||a.hash!==await hash(u,pw))return m.textContent='Incorrect username or password.';
+  session=u.toLowerCase();store.set('session',session);m.textContent='';enter()};
+$('#f-up').onsubmit=async e=>{e.preventDefault();const n=$('#up-name').value.trim(),u=$('#up-user').value.trim(),pw=$('#up-pass').value,pw2=$('#up-pass2').value,m=$('#up-msg');
+  if(!u)return m.textContent='Please choose a username.';if(!/^[\w.-]{3,24}$/.test(u))return m.textContent='Use 3 to 24 letters, numbers, dots or dashes.';
+  if(pw.length<4)return m.textContent='Your password needs at least 4 characters.';if(pw!==pw2)return m.textContent='Passwords do not match.';
+  const all=accounts();if(all[u.toLowerCase()])return m.textContent='That username already exists on this device.';
+  all[u.toLowerCase()]={name:n.slice(0,30)||u,hash:await hash(u,pw)};store.set('accounts',all);session=u.toLowerCase();store.set('session',session);m.textContent='';enter()};
+$('#guest').onclick=()=>{session=null;store.set('session',null);enter()};
+greet();
+if(session){wel.hidden=true}else{document.body.classList.add('locked')}
+// tabs
+const tabs=['today','breathe','check-in','reframe','learn','listen'];
+function route(){const id=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'today';
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.dataset.v===id));
+  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
+addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});route();window.scrollTo(0,0);
+
+// daily picks: the same for everyone on a given day; every place once per 14 days
+const day=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+function shuffle(n,seed){const a=[...Array(n).keys()];let s=seed;for(let i=n-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+let places=[],pick=[],cur=0,front=$('#ph'),back=$('#ph2');
+const DUR=15000;let elapsed=0,last=performance.now(),paused=false,hover=false;
+function show(i){if(!pick.length)return;cur=(i+pick.length)%pick.length;elapsed=0;const p=places[pick[cur]];
+  const nb=back;nb.onload=()=>{nb.classList.add('show');front.classList.remove('show');back=front;front=nb;front.removeAttribute('aria-hidden');back.setAttribute('aria-hidden','true')};
+  nb.alt=p.name;nb.src=`photos/${p.img}.webp`;
+  const st=$('.story');st.classList.add('fade');
+  setTimeout(()=>{$('#pname').textContent=p.title;const w=$('#where');w.replaceChildren();const fl=document.createElement('span');fl.className='flags';(p.flags||[]).forEach(c=>{const im=document.createElement('img');im.src=`flags/${c}.svg`;im.alt='';fl.append(im)});w.append(fl,document.createTextNode(p.where||'Place of the day'));$('#pdesc').textContent=p.desc;st.classList.remove('fade')},350);
+  $('#phc').textContent=`${cur+1} of ${pick.length}`;
+  const bs=document.querySelectorAll('#strip button');bs.forEach((b,k)=>b.setAttribute('aria-current',k===cur));
+  const b=bs[cur];if(b){const s=$('#strip');s.scrollTo({left:b.offsetLeft-s.offsetLeft-8,behavior:'smooth'})}}
+function loop(t){const dt=Math.min(t-last,100);last=t;
+  const active=!paused&&!hover&&!document.hidden&&pick.length&&$('#v-today').classList.contains('on')&&wel.hidden;
+  if(active){elapsed+=dt;if(elapsed>=DUR)show(cur+1)}
+  $('#bar').style.width=Math.min(elapsed/DUR,1)*100+'%';requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+$('#photo').onmouseenter=()=>hover=true;$('#photo').onmouseleave=()=>hover=false;
+$('#pause').onclick=()=>{paused=!paused;$('#pause').textContent=paused?'▶':'❚❚';$('#pause').setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')};
+$('#prev').onclick=()=>show(cur-1);$('#next').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(!wel.hidden)return;if(location.hash&&location.hash!=='#today')return;if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+Promise.resolve(window.RELAX_PLACES).then(d=>{places=d;const order=shuffle(d.length,20240611);const w=Math.floor(day%Math.ceil(d.length/10));pick=order.slice(w*10,w*10+10);
+  $('#strip').innerHTML=pick.map((k,i)=>`<button type="button" aria-label="${esc(d[k].title+', '+d[k].where)}"><img loading="lazy" src="photos/${esc(d[k].img)}.webp" alt=""></button>`).join('');
+  document.querySelectorAll('#strip button').forEach((b,i)=>b.onclick=()=>show(i));show(0)}).catch(()=>{$('#pname').textContent='Places could not load. Try refreshing.'});
+Promise.resolve(window.RELAX_QUOTES).then(q=>{const o=shuffle(q.length,7);const x=q[o[day%q.length]];$('#qt').textContent=`“${x.q}”`;$('#qa').textContent=x.a}).catch(()=>{});
+
+// breathing
+const pats=[{n:'Calm 4-6',s:[['Breathe in',4],['Breathe out',6]]},{n:'Box 4-4-4-4',s:[['Breathe in',4],['Hold',4],['Breathe out',4],['Hold',4]]},{n:'4-7-8 for sleep',s:[['Breathe in',4],['Hold',7],['Breathe out',8]]}];
+let pat=0,timer=null,rounds=0;
+$('#patterns').innerHTML=pats.map((p,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${i===0}">${p.n}</button>`).join('');
+$('#patterns').onclick=e=>{const b=e.target.closest('button');if(!b)return;pat=+b.dataset.i;document.querySelectorAll('#patterns button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(timer)start()};
+const ball=$('#ball');
+function stop(){clearTimeout(timer);clearInterval(tick);timer=null;ball.style.transitionDuration='1.2s';ball.style.transform='scale(1)';$('#phase').innerHTML='Ready<small>Press start and follow the circle</small>';$('#go').textContent='Start'}
+let tick;
+function start(){clearTimeout(timer);clearInterval(tick);rounds=0;$('#go').textContent='Stop';let k=0;
+  const step=()=>{const [lab,sec]=pats[pat].s[k];const big=lab==='Breathe in'?1.7:lab==='Breathe out'?1:null;
+    ball.style.transitionDuration=sec+'s';if(big)ball.style.transform=`scale(${big})`;
+    let left=sec;const draw=()=>{$('#phase').innerHTML=`${lab}<small>${left}</small>`};draw();clearInterval(tick);tick=setInterval(()=>{left--;if(left>0)draw()},1000);
+    k=(k+1)%pats[pat].s.length;if(k===0){rounds++;$('#rounds').textContent=`${rounds} round${rounds>1?'s':''} done`}
+    timer=setTimeout(step,sec*1000)};step()}
+$('#go').onclick=()=>timer?stop():start();
+
+const senses=[[5,'things you can see'],[4,'things you can touch'],[3,'things you can hear'],[2,'things you can smell'],[1,'thing you can taste']];
+function drawSenses(){$('#senses').innerHTML=senses.map(([n,t],i)=>`<li><span class="n">${n}</span><input id="sense-${n}" placeholder="${n} ${t}" aria-label="${n} ${t}"></li>`).join('');$('#sdone').textContent=''}
+drawSenses();
+$('#senses').addEventListener('input',e=>{const li=e.target.closest('li');li.classList.toggle('done',!!e.target.value.trim());const all=[...document.querySelectorAll('#senses li')].every(l=>l.classList.contains('done'));$('#sdone').textContent=all?'Nice. You are here, right now.':''});
+$('#senses').addEventListener('keydown',e=>{if(e.key==='Enter'){const ins=[...document.querySelectorAll('#senses input')];const i=ins.indexOf(e.target);if(ins[i+1])ins[i+1].focus()}});
+$('#sreset').onclick=drawSenses;
+
+// lo-fi
+const aud=$('#aud');
+function syncLofi(){const on=!aud.paused;$('#lofi').textContent=on?'❚❚':'▶';$('#lofi').setAttribute('aria-label',on?'Pause Sunset lo-fi':'Play Sunset lo-fi');$('#lofi2').textContent=on?'♪ Pause lo-fi':'♪ Play lo-fi';$('#lofi-s').textContent=on?'Playing, keeps going while you browse':'From the original RELAX app, loops while you browse'}
+function toggleLofi(){if(aud.paused)aud.play().catch(()=>{$('#lofi-s').textContent='Your browser blocked playback. Tap again.'});else aud.pause()}
+aud.onplay=aud.onpause=syncLofi;$('#lofi').onclick=toggleLofi;$('#lofi2').onclick=toggleLofi;
+
+// check-in
+const items=[
+ ['My mind goes blank or races before a test or presentation.','test','Before a test, do one round of the 4-6 breath. A longer breath out tells your body it is safe.'],
+ ['I put off starting schoolwork because thinking about it makes me tense.','start','Shrink the first step until it takes five minutes, like opening the file or writing one sentence. Starting is the hardest part.'],
+ ['I compare myself to classmates and feel like I\'m behind.','compare','Compare yourself to where you were last month, not to someone else\'s highlight reel.'],
+ ['I notice my body react when I study or sit in class: a fast heartbeat, a tight chest, or a stomach ache.','body','When your body sounds the alarm, use 5-4-3-2-1 grounding to bring your senses back to the room.'],
+ ['I avoid asking questions because I\'m afraid of looking stupid.','ask','Ask after class or by message. Teachers notice the students who ask, and they think better of them for it.'],
+ ['Worry makes it hard to focus on lessons.','focus','Work in 20-minute blocks with a 5-minute break. Park stray worries on paper and come back to them later.'],
+ ['One bad grade makes me feel like I\'ll fail at everything.','spiral','That is the "all-or-nothing" thinking trap. Write the thought down in Reframe and choose another one.'],
+ ['I lose sleep thinking about school.','sleep','Try 4-7-8 breathing in bed, and write tomorrow\'s to-do list before you sleep so your mind can put it down.']];
+const opts=['Never','Sometimes','Often','Almost always'];
+let ans=store.get('checkin',[2,1,1,2,0,1,1,0]);
+$('#qs').innerHTML=items.map(([t],i)=>`<div class="q"><p>${i+1}. ${esc(t)}</p><div class="scale" data-q="${i}">${opts.map((o,v)=>`<button type="button" data-v="${v}">${o}</button>`).join('')}</div></div>`).join('');
+$('#qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;ans[+b.parentNode.dataset.q]=+b.dataset.v;store.set('checkin',ans);renderCheck()};
+function renderCheck(){document.querySelectorAll('.scale').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',ans[+s.dataset.q]===+b.dataset.v)));
+  const done=ans.filter(v=>v!=null).length,sum=ans.reduce((a,v)=>a+(v||0),0),max=items.length*3;
+  const lvl=sum<=6?['Light','School stress is showing up a little. That\'s normal, and good habits will keep it small.']:sum<=14?['Moderate','Anxiety is getting in the way of learning on some days. The tips below are a good place to start.']:['Heavy','Anxiety is weighing on you a lot right now. Please talk to someone you trust, like a counselor, a teacher or family, as well as using these tools.'];
+  const top=ans.map((v,i)=>[v||0,i]).filter(x=>x[0]>=1).sort((a,b)=>b[0]-a[0]).slice(0,3);
+  $('#res').innerHTML=`<div class="label">Your check-in${store.get('checkinSeen',false)?'':' (example answers, tap to change)'}</div><h3>${lvl[0]}</h3><div class="meter"><i style="width:${sum/max*100}%"></i></div><p class="fine" style="margin:0 0 12px">${sum} of ${max} · ${done} of ${items.length} answered</p><p>${lvl[1]}</p>${top.length?`<b>Try these first</b><ul class="tips">${top.map(([,i])=>`<li>${esc(items[i][2])}</li>`).join('')}</ul>`:''}${sum>14?`<div class="help"><b>Talk to someone today</b>US: call or text 988. Philippines: 1553. Other countries: findahelpline.com</div>`:''}<p class="fine">This is a reflection tool, not a diagnosis. Your answers stay on this device.</p><button class="btn ghost" type="button" id="cr">Clear answers</button>`;
+  $('#cr').onclick=()=>{ans=items.map(()=>null);store.set('checkin',ans);store.set('checkinSeen',true);renderCheck()}}
+$('#qs').addEventListener('click',()=>store.set('checkinSeen',true),true);
+renderCheck();
+
+// reframe
+const trapList=['All-or-nothing','Fortune-telling','Mind-reading','Catastrophizing','Comparing','"Should" statements'];
+$('#traps').innerHTML=trapList.map(t=>`<button type="button" class="chip" aria-pressed="false">${esc(t)}</button>`).join('');
+$('#traps').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+const example={old:'If I mess up this presentation, everyone will think I\'m stupid.',traps:['Mind-reading','Catastrophizing'],nw:'Most people are thinking about their own presentation. I know this topic, and being nervous just means I care.',when:'Example',ex:true};
+let saved=store.get('reframes',null)||[example];
+function drawSaved(){$('#saved').innerHTML=saved.map((r,i)=>`<div class="card"><div class="old">${esc(r.old)}</div><div class="new">${esc(r.nw)}</div><div class="meta">${esc(r.when)}${r.traps.length?' · '+r.traps.map(esc).join(', '):''} · <button type="button" data-del="${i}" style="background:none;border:0;padding:0;color:var(--accent);text-decoration:underline">Remove</button></div></div>`).join('')||'<p class="fine">Nothing saved yet. Your first reframe will appear here.</p>'}
+$('#saved').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;saved.splice(+b.dataset.del,1);store.set('reframes',saved);drawSaved()};
+$('#rf').onsubmit=e=>{e.preventDefault();const old=$('#rf-old').value.trim(),nw=$('#rf-new').value.trim();if(!old||!nw){$('#rf-new').placeholder='Write the old thought and your new one to save.';(old?$('#rf-new'):$('#rf-old')).focus();return}
+  const traps=[...document.querySelectorAll('#traps [aria-pressed=true]')].map(b=>b.textContent);
+  saved=saved.filter(r=>!r.ex);saved.unshift({old,nw,traps,when:new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})});store.set('reframes',saved);drawSaved();$('#rf').reset()};
+$('#rf').onreset=()=>setTimeout(()=>document.querySelectorAll('#traps button').forEach(b=>b.setAttribute('aria-pressed','false')));
+drawSaved();
+
+// listen
+const yt=id=>'https://www.youtube.com/watch?v='+id;
+const music=[['Air on the G String','J.S. Bach, Orchestral Suite No. 3','l9zy0jIyX0A'],['Nocturne Op. 9 No. 2','Chopin','9E6b3swbnWg'],['Clair de Lune','Debussy','CvFH_6DNRCY'],['Träumerei','Schumann, Kinderszenen Op. 15','px23AIY1dlY'],['Arabesque No. 1 in E Major','Debussy','CB1ZFkeLUY4'],['River Flows in You','Yiruma','zwJQE0HkYZw'],['Kiss the Rain','Yiruma','imGaOIm5HOk'],['Ave Maria','Gounod / Bach, violin','MZKKeKTa-cU'],['Ave verum corpus','Mozart','8w4VsqKg6pQ'],['Piano Concerto No. 1, Largo','Beethoven','FUUk0xwMgqg'],['Stress Relief Classical Music','A playlist','s59EiCJNe8U']];
+const videos=[['Nature, Forest and Birds Singing','For meditation','wKnS8VPxpHI'],['Relaxing Music with Nature Sounds','Waterfall','lE6RYpe9IT0'],['Madeira','Cinematic FPV','NcBjx_eyvxc'],['Relaxing River Sounds','Gentle river and birdsong','LiiYMEWKVnY'],['The Breathtaking Beauty of Nature','HD','IUN664s7N-c'],['The Forest','Cinematic drone footage','AGcTCvn-a6g'],['Japan in 8K','Land of the Rising Sun','G5RpJwCJDqc'],['The World As You Have Never Seen','4K aerial','ef1wAfrMg5I'],['Beautiful Nature and Scenic Landscapes','Scenic film','pswdTJ59fdQ'],['Open Ocean','10 hours of oceanscapes, BBC Earth','AgpWX18dby4']];
+const li=l=>l.map(([t,s,id])=>`<li><a href="${yt(id)}" target="_blank" rel="noopener">${esc(t)}<span>${esc(s)}</span></a></li>`).join('');
+$('#music').innerHTML=li(music);$('#videos').innerHTML=li(videos);
+}
+</script>
+
+</body>
+</html>
