@@ -22,12 +22,12 @@ Open `index.html` in a browser. No build step or server is needed.
 
 ## Project history
 
-RELAX started as an Android app that Lanz Caballero designed and built in Sketchware. All visuals were made in Canva, and the content (places, quotes, facts, music and video picks) was collected by hand. In 2026 it was rebuilt as a web app (HTML, CSS and JavaScript) with help from an AI coding assistant, Claude by Anthropic. The rebuild reuses the original app's content, artwork and font.
+RELAX started as an Android app that Lanz Caballero designed and built in Sketchware. All visuals were made in Canva, and the content (places, quotes, facts, music and video picks) was collected by hand. In 2026 it was rebuilt as a web app (HTML, CSS and JavaScript). The rebuild reuses the original app's content, artwork and font.
 
 ## Credits
 
 - Concept, design, content and original Android app: Lanz Caballero
-- Web rebuild: Lanz Caballero, with AI assistance from Claude
+- Web rebuild: Lanz Caballero
 - Flag icons: [flag-icons](https://github.com/lipis/flag-icons) (MIT License)
 - Photos, music and video links were collected for an educational class project. Rights belong to their original owners.
 
